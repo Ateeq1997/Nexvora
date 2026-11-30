@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand palette (single source of truth). Light, premium theme:
+     soft lavender surfaces, deep ink text, violet → magenta brand gradient.
+     Every text token below clears WCAG AA (4.5:1) on every surface token. */
+  --bg-base: #ffffff;
+  --bg-surface: #f7f5ff;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e8e4f6;
+  --border-hover: #cdc4ef;
+  --text-primary: #120d2b;
+  --text-secondary: #4a4566;
+  --text-muted: #635e80;
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-glow: #a78bfa;
+  --accent-secondary: #c026d3;
+  --success: #059669;
+  --destructive: #dc2626;
+
+  /* Fill colours for white button text (both ends clear 4.5:1 with white). */
+  --accent-button-start: #6d28d9;
+  --accent-button-end: #be185d;
+
+  /* Soft brand-tinted shadows used by cards and framed photos. */
+  --shadow-soft: 0 1px 2px rgb(18 13 43 / 0.04), 0 12px 32px -16px rgb(18 13 43 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(18 13 43 / 0.04), 0 28px 56px -24px rgb(109 40 217 / 0.35);
+
+  /* shadcn/ui semantic tokens, mapped onto the brand palette above */
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+  --card: var(--bg-elevated);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--bg-elevated);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-surface);
+  --muted-foreground: var(--text-muted);
+  --accent-foreground: #ffffff;
+  --destructive-foreground: #ffffff;
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent);
+  --radius: 0.875rem;
+}
+
+/* This site is light-first by design; lock color-scheme regardless of OS preference. */
+html {
+  color-scheme: light;
+}
+
+/* Dark "ink" bands (footer, feature sections). Re-maps the palette tokens for
+   everything inside, so components keep using the same utility classes. */
+.theme-ink {
+  --bg-base: #120d2b;
+  --bg-surface: #1a1438;
+  --bg-elevated: #221a47;
+  --border-subtle: #2f2759;
+  --border-hover: #463c7c;
+  --text-primary: #ffffff;
+  --text-secondary: #c9c4e3;
+  --text-muted: #a9a3c9;
+  --accent: #c4b5fd;
+  --accent-hover: #ddd6fe;
+  --accent-glow: #8b5cf6;
+  --accent-secondary: #f0abfc;
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --border: var(--border-subtle);
+  color-scheme: dark;
+  color: var(--text-primary);
+}
+
+@theme inline {
+  /* Brand utilities: bg-bg-base, text-text-secondary, border-border-hover, etc. */
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-success: var(--success);
+
+  /* shadcn/ui utilities: bg-background, bg-card, bg-primary, etc. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.5rem);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --animate-fade-up: fade-up 0.5s ease-out forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-text-primary tracking-tight;
+  }
+
+  h1 {
+    font-size: clamp(2.125rem, 1.25rem + 3.4vw, 4rem);
+    overflow-wrap: break-word;
+    letter-spacing: -0.03em;
+    @apply leading-[1.08] font-bold;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.75rem);
+    overflow-wrap: break-word;
+    letter-spacing: -0.025em;
+    @apply leading-tight font-bold;
+  }
+
+  h3 {
+    @apply text-xl leading-snug font-semibold sm:text-2xl;
+  }
+
+  p {
+    @apply text-text-secondary text-base leading-[1.7];
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 22%, transparent);
+    color: var(--text-primary);
+  }
+}
+
+/* Decorative CSS animations must not run for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
