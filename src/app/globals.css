@@ -184,6 +184,162 @@ html {
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Home page motion. Pure CSS (no JS) to keep the page light.                 */
+/* -------------------------------------------------------------------------- */
+
+/* Slow-drifting colour fields behind the hero. Radial gradients instead of
+   blur() filters, which are far cheaper to paint. */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-5%, -3%, 0) scale(0.95);
+  }
+}
+
+/* Infinite logo/text marquee; the track holds the list twice. */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Blinking text caret for the AI prompt demo. */
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Moving sheen across gradient surfaces (AI badge, CTA band). */
+.sheen {
+  background-size: 200% 200%;
+  animation: sheen 8s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Rotating conic border used on the AI prompt card. */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.glow-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
+    conic-gradient(
+        from var(--border-angle),
+        var(--border-subtle) 0deg,
+        var(--accent) 60deg,
+        var(--accent-secondary) 120deg,
+        var(--border-subtle) 180deg,
+        var(--border-subtle) 360deg
+      )
+      border-box;
+  animation: border-spin 6s linear infinite;
+}
+
+@keyframes border-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* Gentle pulse for the AI "neural" nodes. */
+.node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Data packets travelling along the neural network lines. */
+.dash-flow {
+  stroke-dasharray: 4 10;
+  animation: dash-flow 1.6s linear infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Entrance for above-the-fold content on page load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered reveal. Uses scroll-driven animations where supported;
+   other browsers simply show the content, with no JavaScript involved. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
 /* Decorative CSS animations must not run for users who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -4,7 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { faqs as siteFaqs } from "@/data/faqs";
@@ -26,7 +25,7 @@ function FaqSection({
 }: FaqSectionProps) {
   return (
     <Section className={cn("bg-bg-base", className)}>
-      <AnimatedGroup className="flex flex-col items-center">
+      <div className="reveal flex flex-col items-center">
         <SectionHeading eyebrow={eyebrow} title={title} align="center" />
 
         <Accordion type="single" collapsible className="mt-8 w-full max-w-3xl md:mt-12">
@@ -44,7 +43,7 @@ function FaqSection({
             </AccordionItem>
           ))}
         </Accordion>
-      </AnimatedGroup>
+      </div>
     </Section>
   );
 }

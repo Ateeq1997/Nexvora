@@ -1,34 +1,25 @@
 import type { Faq } from "@/types/faqs";
 
+/** Home page FAQs: short, direct answers (also used for FAQ structured data). */
 export const faqs: Faq[] = [
   {
-    question: "What services does Nexvora Digital offer?",
+    question: "What does Nexvora Digital do?",
     answer:
-      "We cover six areas: web and app development, ecommerce (Shopify, WordPress and WooCommerce), AI solutions, SEO and search, digital marketing, and design. You can hire us for a single project or bring several services together under one plan and one point of contact.",
-  },
-  {
-    question: "Do you build Shopify and WordPress websites?",
-    answer:
-      "Yes. We build custom Shopify and Shopify Plus stores, bespoke WordPress websites and WooCommerce shops. We also migrate stores between platforms without losing SEO, and we offer monthly maintenance plans to keep everything fast, secure and improving.",
+      "We design, build and market websites, Shopify and WordPress stores, apps and AI tools, with SEO and ads to help them grow.",
   },
   {
     question: "How much does a project cost?",
     answer:
-      "It depends on scope. A focused website costs far less than a custom platform with integrations. After a free discovery call, we send a written proposal with a fixed price and timeline, so you know the full cost before committing.",
+      "It depends on scope. After a free call, you get a written fixed-price quote, so you know the full cost before you commit.",
   },
   {
-    question: "How long will my project take?",
+    question: "How long does it take?",
     answer:
-      "Most business websites take 4-8 weeks, ecommerce stores 4-10 weeks, and custom web or mobile apps 8-16 weeks. SEO and marketing are ongoing, with early improvements usually visible within the first 2-3 months.",
+      "Most websites take 4-8 weeks, online stores 4-10 weeks and custom apps 8-16 weeks.",
   },
   {
-    question: "Do you work with clients in other countries?",
+    question: "Do you work with clients worldwide?",
     answer:
-      "Yes. We work with clients in different time zones using shared project boards, recorded updates and scheduled calls at times that suit you. Many of our projects run fully remotely.",
-  },
-  {
-    question: "What happens after my website or store launches?",
-    answer:
-      "Every project includes a post-launch support window. After that, you can choose a maintenance or growth plan covering updates, security, performance and ongoing improvements, or take the work in-house with full documentation.",
+      "Yes. We work remotely with clients in any time zone and schedule calls at times that suit you.",
   },
 ];

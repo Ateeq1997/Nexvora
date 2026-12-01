@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
 
-import { AiSection } from "@/components/sections/ai-section";
-import { DesignCreativeSection } from "@/components/sections/design-creative-section";
-import { DevelopmentSection } from "@/components/sections/development-section";
-import { DigitalMarketingSection } from "@/components/sections/digital-marketing-section";
-import { EcommerceSection } from "@/components/sections/ecommerce-section";
+import { HomeCta } from "@/components/home/home-cta";
+import { HomeHero } from "@/components/home/home-hero";
+import { HowItWorks } from "@/components/home/how-it-works";
+import { ServicesBento } from "@/components/home/services-bento";
+import { TechMarquee } from "@/components/home/tech-marquee";
 import { FaqSection } from "@/components/sections/faq-section";
-import { FinalCtaSection } from "@/components/sections/final-cta-section";
-import { Hero } from "@/components/sections/hero";
-import { EngagementModels } from "@/components/sections/engagement-models";
-import { IndustriesSection } from "@/components/sections/industries-section";
-import { PlatformsStrip } from "@/components/sections/platforms-strip";
-import { ProcessSection } from "@/components/sections/process-section";
-import { SeoSection } from "@/components/sections/seo-section";
-import { ServicesOverview } from "@/components/sections/services-overview";
-import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqs } from "@/data/faqs";
 import { serviceCategories } from "@/data/services";
@@ -28,9 +19,9 @@ import {
 } from "@/lib/schema";
 
 const description =
-  "Nexvora Digital builds web and mobile products, Shopify and WordPress ecommerce stores, AI solutions and digital marketing that help businesses grow online.";
+  "Nexvora Digital builds websites, Shopify and WordPress stores, apps and AI tools, then grows them with SEO and digital marketing. One senior team.";
 
-const title = "Web, Ecommerce & Digital Marketing Agency";
+const title = "Web, Ecommerce & AI Agency";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -67,21 +58,12 @@ export default function HomePage() {
     <>
       <JsonLd nodes={homeSchema} />
 
-      <Hero />
-      <PlatformsStrip />
-      <ServicesOverview />
-      <WhyChooseUs />
-      <DevelopmentSection />
-      <EcommerceSection />
-      <AiSection />
-      <SeoSection />
-      <DigitalMarketingSection />
-      <DesignCreativeSection />
-      <ProcessSection className="theme-ink bg-bg-base" />
-      <IndustriesSection className="bg-bg-surface" />
-      <EngagementModels className="bg-bg-base" />
-      <FaqSection className="bg-bg-surface" />
-      <FinalCtaSection className="bg-bg-base" />
+      <HomeHero />
+      <TechMarquee />
+      <ServicesBento />
+      <HowItWorks />
+      <FaqSection eyebrow="FAQ" title="Quick answers" className="bg-bg-base" />
+      <HomeCta />
     </>
   );
 }
