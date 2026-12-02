@@ -22,11 +22,7 @@ function Footer() {
   const whatsappHref = `https://wa.me/${siteConfig.whatsappNumber}`;
 
   return (
-    <footer className="theme-ink bg-bg-base relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 size-[40rem] -translate-x-1/2 rounded-full bg-[var(--accent-glow)] opacity-20 blur-[140px]"
-      />
+    <footer className="theme-ink bg-bg-base relative overflow-hidden border-t border-white/[0.07]">
       <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1.3fr]">
           <div className="flex flex-col gap-4">

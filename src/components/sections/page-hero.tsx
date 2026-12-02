@@ -11,19 +11,15 @@ function HeroBackdrop() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--bg-surface)_0%,var(--bg-base)_100%)]"
+        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -left-32 size-[34rem] rounded-full bg-[var(--accent-glow)] opacity-25 blur-[120px]"
+        className="aurora top-[-18rem] right-[-12rem] size-[40rem] bg-[radial-gradient(circle,rgb(79_125_255/0.2)_0%,transparent_62%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10rem] size-[30rem] rounded-full bg-[var(--accent-secondary)] opacity-[0.12] blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--border-subtle)_1px,transparent_1px)] bg-[size:56px_56px] opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_40%,transparent_100%)]"
+        className="aurora bottom-[-22rem] left-[-16rem] size-[34rem] bg-[radial-gradient(circle,rgb(155_107_255/0.12)_0%,transparent_62%)] [animation-delay:-7s]"
       />
     </>
   );
@@ -60,10 +56,10 @@ function PageHero({
     <section className="bg-bg-base relative -mt-16 overflow-hidden pt-16 lg:-mt-20 lg:pt-20">
       <HeroBackdrop />
 
-      <AnimatedGroup className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 pt-6 pb-12 sm:px-6 md:pt-8 md:pb-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pt-10 lg:pb-20">
+      <AnimatedGroup mode="enter" className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 pt-6 pb-12 sm:px-6 md:pt-8 md:pb-16 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pt-10 lg:pb-20">
         <div className="flex min-w-0 flex-col items-start gap-4 text-left md:gap-5">
           <nav aria-label="Breadcrumb">
-            <ol className="text-text-secondary flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+            <ol className="text-text-muted flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tracking-[0.12em] uppercase">
               {breadcrumbs.map((crumb, index) => (
                 <React.Fragment key={crumb.label}>
                   {index > 0 ? <li aria-hidden="true">/</li> : null}
@@ -88,7 +84,7 @@ function PageHero({
 
           <div className="flex items-center gap-3">
             {eyebrowIcon ? (
-              <div className="flex size-10 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--accent-button-start)_0%,var(--accent-button-end)_100%)] text-white shadow-[0_8px_20px_-8px_rgb(109_40_217/0.55)] [&_svg]:text-white">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-tile text-tile-fg ring-1 ring-white/10 [&_svg]:text-tile-fg">
                 {eyebrowIcon}
               </div>
             ) : null}
@@ -97,7 +93,7 @@ function PageHero({
             </Eyebrow>
           </div>
 
-          <h1>{title}</h1>
+          <h1 className="text-[clamp(2.25rem,1.1rem+3.2vw,4rem)] leading-[1.02]">{title}</h1>
           <p className="max-w-2xl text-base md:text-lg">{subtitle}</p>
 
           {actions ? (

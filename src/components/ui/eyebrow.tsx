@@ -10,14 +10,14 @@ function Eyebrow({ className, children, ...props }: EyebrowProps) {
     <span
       data-slot="eyebrow"
       className={cn(
-        "border-accent/15 bg-accent/[0.07] text-accent inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide",
+        "label-mono text-accent inline-flex w-fit items-center gap-2.5",
         className
       )}
       {...props}
     >
       <span
         aria-hidden="true"
-        className="size-1.5 rounded-full bg-[linear-gradient(135deg,var(--accent)_0%,var(--accent-secondary)_100%)]"
+        className="bg-accent size-1.5 rotate-45 shadow-[0_0_10px_var(--brand)]"
       />
       {children}
     </span>

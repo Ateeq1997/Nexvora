@@ -32,7 +32,7 @@ function Header() {
       className={cn(
         "sticky top-0 z-50 h-16 transition-[background-color,backdrop-filter,border-color] duration-300 lg:h-20",
         scrolled
-          ? "border-border border-b bg-white/85 shadow-[0_8px_30px_-20px_rgb(18_13_43/0.25)] backdrop-blur-xl"
+          ? "border-b border-white/[0.07] bg-[#05070d]/75 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       )}
     >

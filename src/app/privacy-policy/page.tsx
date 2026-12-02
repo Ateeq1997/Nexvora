@@ -15,7 +15,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
 const description =
-  "Read Nexvora Digital's Privacy Policy to learn what information we collect, how it's used, which third parties process it, and how to exercise your rights.";
+  "Read MaxNet Labs's Privacy Policy to learn what information we collect, how it's used, which third parties process it, and how to exercise your rights.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",

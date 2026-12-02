@@ -1,6 +1,6 @@
-# Nexvora Digital
+# MaxNet Labs
 
-Marketing website for **Nexvora Digital** — a technology and digital growth agency offering web/mobile development, Shopify/WordPress/WooCommerce ecommerce, AI solutions, SEO & search, digital marketing, and design services. Built as a fully static-where-possible, SEO- and accessibility-audited Next.js site with a working contact form pipeline (Resend), GA4 + Vercel Analytics, and a typed content layer so copy changes never require touching component code.
+Marketing website for **MaxNet Labs** — a technology and digital growth agency offering web/mobile development, Shopify/WordPress/WooCommerce ecommerce, AI solutions, SEO & search, digital marketing, and design services. Built as a fully static-where-possible, SEO- and accessibility-audited Next.js site with a working contact form pipeline (Resend), GA4 + Vercel Analytics, and a typed content layer so copy changes never require touching component code.
 
 ## Tech Stack
 
@@ -59,7 +59,7 @@ Copy `.env.example` to `.env.local` for local development. In production (Vercel
 
 | Variable                      | Required? | Where it comes from | Description |
 | ------------------------------ | --------- | -------------------- | ----------- |
-| `NEXT_PUBLIC_SITE_URL`         | Yes       | The production domain you deploy to (e.g. `https://www.nexvoradigital.com`) | Canonical site URL. Used for `metadataBase`, canonical `<link>` tags, OpenGraph/Twitter URLs, JSON-LD, and the sitemap/robots.txt. Must **not** have a trailing slash. |
+| `NEXT_PUBLIC_SITE_URL`         | Yes       | The production domain you deploy to (e.g. `https://maxnetlabs.io`) | Canonical site URL. Used for `metadataBase`, canonical `<link>` tags, OpenGraph/Twitter URLs, JSON-LD, and the sitemap/robots.txt. Must **not** have a trailing slash. |
 | `NEXT_PUBLIC_GA_ID`            | No        | [Google Analytics](https://analytics.google.com) → Admin → Data Streams → your web stream → Measurement ID (format `G-XXXXXXXXXX`) | Gates the GA4 script in the root layout. Leave unset to ship with GA4 completely inert (no script loaded, no cookies set) — useful for staging/preview deployments. |
 | `RESEND_API_KEY`               | No*       | [resend.com](https://resend.com) → API Keys | Used by `app/api/contact/route.ts` to send contact-form submissions by email. *Required in production* for the contact form to actually deliver mail — without it, submissions are only logged server-side. |
 | `CONTACT_EMAIL_TO`             | Yes (if `RESEND_API_KEY` is set) | Your own inbox | The address that receives contact-form submissions. |
@@ -101,7 +101,7 @@ Files with a `PLACEHOLDER CONTENT` comment block at the top (`data/testimonials.
 2. Go to [vercel.com/new](https://vercel.com/new) and import the repository. Vercel auto-detects the Next.js framework preset — no build command changes needed.
 3. **Before the first deploy**, add environment variables: in the import screen (or later under **Project Settings → Environment Variables**), add each variable from the [table above](#environment-variables). Set `NEXT_PUBLIC_SITE_URL` per-environment — your real domain for **Production**, and the Vercel-provided preview URL (or leave it pointing at production; canonical tags will just point at prod, which is fine for previews) for **Preview**/**Development**.
 4. Deploy. `vercel.json` already configures the framework preset, `cleanUrls`, security headers (HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), and long-lived `Cache-Control` headers for hashed static assets and `/public/images`.
-5. **Connect a custom domain**: in the deployed project, go to **Settings → Domains**, add your domain (e.g. `nexvoradigital.com` and `www.nexvoradigital.com`), and follow Vercel's DNS instructions (either delegate nameservers to Vercel, or add the specific A/CNAME records it shows you at your registrar). Vercel provisions and renews the TLS certificate automatically once DNS resolves.
+5. **Connect a custom domain**: in the deployed project, go to **Settings → Domains**, add your domain (e.g. `maxnetlabs.io` and `www.maxnetlabs.io`), and follow Vercel's DNS instructions (either delegate nameservers to Vercel, or add the specific A/CNAME records it shows you at your registrar). Vercel provisions and renews the TLS certificate automatically once DNS resolves.
 6. Once the custom domain is live, update `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables** to match it exactly (including `https://`, no trailing slash), then redeploy (**Deployments → ⋯ → Redeploy**) so metadata, the sitemap, and JSON-LD all pick up the final domain.
 7. See `DEPLOYMENT_CHECKLIST.md` for the full pre-launch checklist (placeholder content, real images, GA4/Search Console setup, Lighthouse audit, etc.).
 

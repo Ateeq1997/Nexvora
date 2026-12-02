@@ -1,7 +1,7 @@
 import { getServiceCategory, serviceCategories } from "@/data/services";
 import { ogImageSize, renderOgImage } from "@/lib/og-image";
 
-export const alt = "Nexvora Digital";
+export const alt = "MaxNet Labs";
 export const size = ogImageSize;
 export const contentType = "image/png";
 

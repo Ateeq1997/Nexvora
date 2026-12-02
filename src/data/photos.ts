@@ -1,7 +1,12 @@
 /**
- * Live, hotlinked photography from Unsplash (https://unsplash.com/license —
- * free for commercial use, no attribution required). `images.unsplash.com` is
- * allow-listed in next.config.ts, and next/image resizes and caches each one.
+ * Photography from Unsplash (https://unsplash.com/license: free for
+ * commercial use, no attribution required), downloaded into
+ * public/images/photos/<unsplash-id>.jpg and served from our own domain.
+ * Hotlinking was unreliable: when images.unsplash.com answered slowly, the
+ * Next.js image optimizer timed out and the photo never appeared.
+ *
+ * To add a photo: download https://images.unsplash.com/photo-<id>?fm=jpg&fit=crop&w=1600&q=78
+ * to public/images/photos/<id>.jpg, then reference it with photo("<id>", alt).
  *
  * These are illustrative stock photos. They show the kind of work a service
  * involves; none of them depict the company's staff, office or clients,
@@ -12,12 +17,12 @@ export type Photo = {
   alt: string;
 };
 
-function unsplash(id: string) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+function localPhoto(id: string) {
+  return `/images/photos/${id}.jpg`;
 }
 
 function photo(id: string, alt: string): Photo {
-  return { src: unsplash(id), alt };
+  return { src: localPhoto(id), alt };
 }
 
 export const pagePhotos = {

@@ -18,9 +18,7 @@ export default async function Image() {
           alignItems: "flex-start",
           justifyContent: "center",
           padding: "80px",
-          background: "#120d2b",
-          backgroundImage:
-            "radial-gradient(circle at 15% 15%, rgba(59,130,246,0.35), transparent 55%), radial-gradient(circle at 85% 85%, rgba(6,182,212,0.3), transparent 55%)",
+          background: "radial-gradient(circle at 85% 20%, #1c2a5a 0%, #05070d 55%)",
         }}
       >
         <div
@@ -30,9 +28,7 @@ export default async function Image() {
             fontWeight: 700,
             letterSpacing: "0.15em",
             textTransform: "uppercase",
-            backgroundImage: "linear-gradient(135deg, #7c3aed 0%, #db2777 100%)",
-            backgroundClip: "text",
-            color: "transparent",
+            color: "#5ee2ff",
             marginBottom: 32,
           }}
         >
@@ -43,7 +39,7 @@ export default async function Image() {
             display: "flex",
             fontSize: 64,
             fontWeight: 700,
-            color: "#f4f4f5",
+            color: "#f4f6fb",
             lineHeight: 1.15,
             maxWidth: 980,
           }}
@@ -54,7 +50,7 @@ export default async function Image() {
           style={{
             display: "flex",
             fontSize: 28,
-            color: "#a1a1aa",
+            color: "#a9b1c4",
             marginTop: 32,
             maxWidth: 900,
           }}

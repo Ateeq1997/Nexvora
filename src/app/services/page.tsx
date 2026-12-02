@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 
-import { CategoryJumpNav } from "@/components/sections/category-jump-nav";
-import { FinalCtaSection } from "@/components/sections/final-cta-section";
-import { ProcessSection } from "@/components/sections/process-section";
-import { ServiceCategoryBlock } from "@/components/sections/service-category-block";
-import { ServicesWhyStrip } from "@/components/sections/services-why-strip";
+import { CategoryDirectory } from "@/components/compact/category-directory";
+import { CtaBand } from "@/components/compact/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { pagePhotos } from "@/data/photos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { serviceCategories } from "@/data/services";
 import { siteConfig } from "@/data/site";
-import { getIcon } from "@/lib/icons";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
@@ -20,7 +16,7 @@ import {
 } from "@/lib/schema";
 
 const description =
-  "Explore Nexvora Digital's services: web and mobile development, Shopify and WordPress ecommerce, AI solutions, SEO, digital marketing and design.";
+  "Explore MaxNet Labs's services: web and mobile development, Shopify and WordPress ecommerce, AI solutions, SEO, digital marketing and design.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Services",
@@ -69,37 +65,12 @@ export default function ServicesPage() {
         photo={pagePhotos.services}
       />
 
-      <CategoryJumpNav
-        categories={serviceCategories.map((category) => ({
-          slug: category.slug,
-          title: category.title,
-        }))}
-      />
+      <CategoryDirectory />
 
-      {serviceCategories.map((category, index) => {
-        const Icon = getIcon(category.icon);
-        return (
-          <ServiceCategoryBlock
-            key={category.slug}
-            category={category}
-            icon={Icon}
-            reverse={index % 2 === 1}
-            className={index % 2 === 1 ? "bg-bg-surface" : "bg-bg-base"}
-          />
-        );
-      })}
-
-      <ServicesWhyStrip />
-
-      <ProcessSection />
-
-      <FinalCtaSection
-        heading="Not sure which service you need?"
-        body="Not sure which service you need? Book a free discovery call and we'll recommend the right starting point for your goals and budget."
-        primaryLabel="Talk to Us"
-        primaryHref="/contact"
-        secondaryLabel="Call Us Today"
-        secondaryHref={`tel:${siteConfig.phone}`}
+      <CtaBand
+        heading="Not sure where to start?"
+        accent="Ask us."
+        body="Tell us your goal and budget. We'll recommend the right starting point, free."
       />
     </>
   );

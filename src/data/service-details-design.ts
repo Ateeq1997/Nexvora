@@ -4,7 +4,7 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
   "logo-design": {
     slug: "logo-design",
     title: "Logo Design",
-    metaTitle: "Professional Logo Design Services | Nexvora Digital",
+    metaTitle: "Professional Logo Design Services | MaxNet Labs",
     metaDescription:
       "Custom logo design and brand identity: memorable, versatile logos with colour palettes, typography and guidelines that make your business easy to recognize.",
     heroHeadline: "A Logo That Makes Your Business Instantly Recognizable",
@@ -134,7 +134,7 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
   "graphic-design": {
     slug: "graphic-design",
     title: "Graphic Design",
-    metaTitle: "Graphic Design Services for Business | Nexvora Digital",
+    metaTitle: "Graphic Design Services for Business | MaxNet Labs",
     metaDescription:
       "Professional graphic design for social media, ads, presentations, brochures and packaging, delivered quickly and always on-brand for print and digital use.",
     heroHeadline: "On-Brand Graphics for Every Channel",
@@ -264,7 +264,7 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
   "ui-ux-design": {
     slug: "ui-ux-design",
     title: "UI/UX Design",
-    metaTitle: "UI/UX Design Services for Web & Apps | Nexvora Digital",
+    metaTitle: "UI/UX Design Services for Web & Apps | MaxNet Labs",
     metaDescription:
       "Research-led UI/UX design for websites, SaaS and mobile apps: user flows, wireframes, prototypes and design systems that improve usability and conversion.",
     heroHeadline: "Interfaces That Are Easy to Use and Hard to Leave",
@@ -394,7 +394,7 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
   "creative-design": {
     slug: "creative-design",
     title: "Creative Design",
-    metaTitle: "Creative Design & Campaign Services | Nexvora Digital",
+    metaTitle: "Creative Design & Campaign Services | MaxNet Labs",
     metaDescription:
       "Creative campaign design and visual storytelling for launches, promotions and brand campaigns, with big ideas executed across social, web, ads and print.",
     heroHeadline: "Big Ideas, Beautifully Executed",

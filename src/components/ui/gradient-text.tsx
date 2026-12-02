@@ -9,7 +9,7 @@ function GradientText({ className, ...props }: GradientTextProps) {
     <span
       data-slot="gradient-text"
       className={cn(
-        "bg-[linear-gradient(135deg,var(--accent)_0%,var(--accent-secondary)_100%)] bg-clip-text text-transparent",
+        "text-gradient",
         className
       )}
       {...props}

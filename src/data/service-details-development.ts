@@ -4,7 +4,7 @@ export const developmentServiceDetails: Record<string, ServiceDetail> = {
   "mobile-app-development": {
     slug: "mobile-app-development",
     title: "Mobile App Development",
-    metaTitle: "Mobile App Development Company | Nexvora Digital",
+    metaTitle: "Mobile App Development Company | MaxNet Labs",
     metaDescription:
       "iOS and Android app development with Flutter, React Native, Swift and Kotlin. Intuitive design, secure backends and app store launch, all handled for you.",
     heroHeadline: "Mobile Apps Your Customers Will Actually Keep",
@@ -134,7 +134,7 @@ export const developmentServiceDetails: Record<string, ServiceDetail> = {
   "web-app-development": {
     slug: "web-app-development",
     title: "Web App Development",
-    metaTitle: "Web Application Development Services | Nexvora Digital",
+    metaTitle: "Web Application Development Services | MaxNet Labs",
     metaDescription:
       "Custom web application development with Next.js, React and Node.js: customer portals, SaaS platforms and dashboards that are fast, secure and scalable.",
     heroHeadline: "Web Applications That Feel Fast and Run Reliably",
@@ -268,7 +268,7 @@ export const developmentServiceDetails: Record<string, ServiceDetail> = {
   "custom-software-development": {
     slug: "custom-software-development",
     title: "Custom Software Development",
-    metaTitle: "Custom Software Development Services | Nexvora Digital",
+    metaTitle: "Custom Software Development Services | MaxNet Labs",
     metaDescription:
       "Bespoke business software that replaces spreadsheets and manual processes: CRMs, ERPs, internal tools and integrations designed around how your team works.",
     heroHeadline: "Software Designed Around Your Business, Not the Other Way Round",

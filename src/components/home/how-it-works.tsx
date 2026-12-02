@@ -1,3 +1,5 @@
+import { Eyebrow } from "@/components/ui/eyebrow";
+
 const STEPS = [
   {
     title: "Discover",
@@ -13,40 +15,45 @@ const STEPS = [
   },
 ];
 
-/** Three-step process on a dark, glowing band. */
+/** Three-step process: glass cards joined by a glowing line. */
 function HowItWorks() {
   return (
-    <section className="theme-ink bg-bg-base relative overflow-hidden py-20 md:py-28">
+    <section className="theme-ink bg-bg-base relative overflow-hidden border-y border-white/[0.06] py-24 md:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000_20%,transparent_100%)]"
+        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000_20%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="aurora -top-1/2 left-[calc(50%-22rem)] size-[44rem] bg-[radial-gradient(circle,rgb(139_92_246/0.35)_0%,transparent_65%)]"
+        className="aurora -top-1/2 left-[calc(50%-22rem)] size-[44rem] bg-[radial-gradient(circle,rgb(79_125_255/0.16)_0%,transparent_62%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <h2 className="text-balance">From idea to growth in 3 steps</h2>
-          <p className="mt-4 text-lg">Simple, transparent and fast.</p>
+        <div className="reveal mx-auto flex max-w-2xl flex-col items-center text-center">
+          <Eyebrow>How it works</Eyebrow>
+          <h2 className="mt-5">
+            From idea <span className="serif-accent text-gradient">to growth.</span>
+          </h2>
+          <p className="mt-5 text-lg">Three simple steps. No surprises.</p>
         </div>
 
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+        <ol className="relative mt-16 grid gap-5 md:grid-cols-3">
           <span
             aria-hidden="true"
-            className="sheen absolute top-7 right-[16%] left-[16%] hidden h-px bg-[linear-gradient(90deg,transparent,#c4b5fd,#f0abfc,#c4b5fd,transparent)] md:block"
+            className="absolute top-[3.25rem] right-[12%] left-[12%] hidden h-px bg-[linear-gradient(90deg,transparent,var(--brand),var(--brand-3),transparent)] opacity-60 md:block"
           />
           {STEPS.map((step, index) => (
             <li
               key={step.title}
-              className="reveal relative flex flex-col items-center text-center"
+              className="reveal glass spotlight relative flex flex-col rounded-3xl p-7"
             >
-              <span className="font-heading relative flex size-14 items-center justify-center rounded-2xl border border-white/15 bg-[#1a1438] text-lg font-bold text-white shadow-[0_0_40px_-6px_rgb(167_139_250/0.7)]">
-                0{index + 1}
-              </span>
-              <h3 className="mt-6">{step.title}</h3>
-              <p className="mt-2 max-w-xs text-sm">{step.text}</p>
+              <span className="label-mono text-accent">Step 0{index + 1}</span>
+              <span
+                aria-hidden="true"
+                className="bg-brand absolute top-[3.1rem] right-7 size-2 rounded-full shadow-[0_0_14px_var(--brand)]"
+              />
+              <h3 className="mt-8 text-2xl">{step.title}</h3>
+              <p className="mt-2 text-sm">{step.text}</p>
             </li>
           ))}
         </ol>

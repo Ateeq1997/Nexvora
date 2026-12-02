@@ -15,7 +15,7 @@ function Logo({ className }: { className?: string }) {
     >
       <span
         aria-hidden="true"
-        className="font-heading flex size-9 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--accent-button-start)_0%,var(--accent-button-end)_100%)] text-base font-bold text-white shadow-[0_8px_20px_-8px_rgb(109_40_217/0.6)] transition-transform duration-300 group-hover:rotate-[-6deg]"
+        className="font-heading text-ink flex size-9 items-center justify-center rounded-xl bg-[image:var(--grad-brand)] text-base font-bold shadow-[0_0_24px_-4px_rgb(94_226_255/0.6)] transition-transform duration-300 group-hover:rotate-[-6deg]"
       >
         {siteConfig.name.charAt(0)}
       </span>

@@ -75,59 +75,81 @@ function AiPromptDemo() {
   const showOutputs = phase === "done";
 
   return (
-    <div className="glow-border relative w-full max-w-2xl rounded-3xl p-1.5 shadow-[var(--shadow-lift)]">
+    <div className="glow-border relative w-full max-w-xl rounded-[1.75rem] p-1 shadow-[0_40px_90px_-40px_rgb(79_125_255/0.55)]">
       <p className="sr-only">
         Tell us what you need, for example a Shopify store, an AI assistant,
         better Google rankings or a new brand website, and we will build it.
       </p>
 
-      <div aria-hidden="true" className="rounded-[1.25rem] bg-white p-4 sm:p-5">
-        <div className="flex items-center justify-between">
-          <span className="text-text-muted flex items-center gap-2 text-xs font-semibold tracking-wide">
-            <span className="sheen flex size-6 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#6d28d9,#c026d3,#6d28d9)] text-white">
-              <Sparkles className="size-3.5" />
+      <div aria-hidden="true" className="rounded-[1.5rem] p-5 text-left sm:p-6">
+        <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
+          <span className="flex items-center gap-3">
+            <span className="text-ink flex size-10 items-center justify-center rounded-xl bg-[image:var(--grad-brand)] text-sm font-bold">
+              AI
             </span>
-            Nexvora AI
+            <span className="flex flex-col">
+              <span className="font-heading text-text-primary text-sm font-semibold">
+                MaxNet Assistant
+              </span>
+              <span className="text-text-muted text-xs">Project planner</span>
+            </span>
           </span>
-          <span className="flex gap-1.5">
-            <span className="size-2 rounded-full bg-[#e8e4f6]" />
-            <span className="size-2 rounded-full bg-[#e8e4f6]" />
-            <span className="size-2 rounded-full bg-[#e8e4f6]" />
+          <span className="label-mono flex items-center gap-1.5 !text-[0.62rem] text-emerald-400">
+            <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
+            Live
           </span>
         </div>
 
-        <div className="mt-4 flex min-h-[3.5rem] items-start gap-3 text-left sm:min-h-0 sm:items-center">
-          <p className="text-text-primary flex-1 font-heading text-base leading-snug font-medium sm:text-lg">
+        <p className="text-text-secondary mt-5 w-fit max-w-[85%] rounded-2xl rounded-tl-md bg-white/[0.05] px-4 py-2.5 text-sm">
+          What would you like to build?
+        </p>
+
+        <div className="mt-3 flex min-h-[3.25rem] justify-end">
+          <p className="w-fit max-w-[88%] rounded-2xl rounded-tr-md bg-[#1b2440] px-4 py-2.5 text-sm font-medium text-[#f4f6fb]">
             {prompt.text.slice(0, length)}
-            <span className="caret bg-accent ml-0.5 inline-block h-5 w-[2px] translate-y-1" />
+            <span className="caret bg-brand ml-0.5 inline-block h-4 w-[2px] translate-y-0.5" />
           </p>
         </div>
 
-        <div className="mt-4 flex min-h-[2rem] flex-wrap gap-2 sm:pr-28">
-          {prompt.outputs.map((output, i) => (
-            <span
-              key={`${index}-${output}`}
-              style={{ transitionDelay: showOutputs ? `${i * 120}ms` : "0ms" }}
-              className={`border-accent/15 bg-accent/[0.06] text-accent inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 ${
-                showOutputs ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
-              }`}
-            >
-              <Check className="size-3.5" />
-              {output}
-            </span>
-          ))}
+        <div className="mt-3 min-h-[5.5rem]">
+          <div
+            className={`w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-[linear-gradient(100deg,rgb(79_125_255/0.28),rgb(155_107_255/0.28))] px-4 py-3 transition-all duration-500 ${
+              showOutputs ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+            }`}
+          >
+            <p className="text-sm font-medium text-[#f4f6fb]">
+              Great. Here is your plan:
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {prompt.outputs.map((output, i) => (
+                <span
+                  key={`${index}-${output}`}
+                  style={{ transitionDelay: showOutputs ? `${200 + i * 140}ms` : "0ms" }}
+                  className={`text-brand inline-flex items-center gap-1 rounded-full border border-[#5ee2ff]/25 bg-[#05070d]/50 px-2.5 py-1 text-xs font-semibold transition-all duration-300 ${
+                    showOutputs ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+                  }`}
+                >
+                  <Check className="size-3" />
+                  {output}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] py-1.5 pr-1.5 pl-4">
+          <Sparkles className="text-text-muted size-4" />
+          <span className="text-text-muted flex-1 text-sm">Describe your project…</span>
+          <Link
+            href="/contact"
+            tabIndex={-1}
+            className="text-ink inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-2 text-xs font-semibold transition-transform hover:-translate-y-0.5"
+          >
+            Build this
+            <ArrowUpRight className="size-3.5" />
+          </Link>
         </div>
       </div>
-
-      <Link
-        href="/contact"
-        tabIndex={-1}
-        aria-hidden="true"
-        className="absolute right-4 bottom-4 hidden items-center gap-1 rounded-full bg-[linear-gradient(135deg,var(--accent-button-start),var(--accent-button-end))] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgb(109_40_217/0.6)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
-      >
-        Build this
-        <ArrowUpRight className="size-3.5" />
-      </Link>
     </div>
   );
 }

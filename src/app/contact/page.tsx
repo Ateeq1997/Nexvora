@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 
 import { ContactFormLoader } from "@/components/sections/contact-form-loader";
 import { ContactInfo } from "@/components/sections/contact-info";
-import { ContactMap } from "@/components/sections/contact-map";
 import { FaqSection } from "@/components/sections/faq-section";
-import { FinalCtaSection } from "@/components/sections/final-cta-section";
 import { PageHero } from "@/components/sections/page-hero";
 import { pagePhotos } from "@/data/photos";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -20,7 +18,7 @@ import {
 import type { Faq } from "@/types/faqs";
 
 const description =
-  "Contact Nexvora Digital for a free discovery call and fixed-price proposal for your website, online store, app, AI, SEO or marketing project.";
+  "Contact MaxNet Labs for a free discovery call and fixed-price proposal for your website, online store, app, AI, SEO or marketing project.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -86,36 +84,25 @@ export default function ContactPage() {
       <Section className="bg-bg-surface">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <h2>Send Us a Message</h2>
+            <h2 className="text-[clamp(1.75rem,1rem+2.2vw,2.75rem)]">Send a message</h2>
             <p className="mt-2 mb-8 text-base">
-              Fill out the form and we&apos;ll get back to you shortly.
+              We reply within one business day.
             </p>
             <ContactFormLoader />
           </div>
 
           <div>
-            <h2 className="mb-6">Other Ways to Reach Us</h2>
+            <h2 className="mb-6 text-2xl">Or reach us directly</h2>
             <ContactInfo />
           </div>
         </div>
       </Section>
 
-      <ContactMap />
-
       <FaqSection
         faqs={CONTACT_FAQS}
         eyebrow="FAQ"
         title="Before you get in touch"
-        className="bg-bg-surface"
-      />
-
-      <FinalCtaSection
-        heading="Prefer to talk? Book a call."
-        body="Prefer to talk it through? Book a 30-minute call and we'll discuss your goals, timeline and budget together."
-        primaryLabel="Book a Call"
-        primaryHref={`https://wa.me/${siteConfig.whatsappNumber}`}
-        secondaryLabel="Email Us"
-        secondaryHref={`mailto:${siteConfig.email}`}
+        className="py-14 md:py-20 lg:py-20"
       />
     </>
   );

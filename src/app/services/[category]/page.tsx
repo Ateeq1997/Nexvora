@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { CategoryBenefits } from "@/components/sections/category-benefits";
-import { CategoryOfferings } from "@/components/sections/category-offerings";
-import { CategoryOverview } from "@/components/sections/category-overview";
-import { CategoryRelatedServices } from "@/components/sections/category-related-services";
-import { CategoryTools } from "@/components/sections/category-tools";
+import { ChipRow } from "@/components/compact/chip-row";
+import { CtaBand } from "@/components/compact/cta-band";
+import { FeatureGrid } from "@/components/compact/feature-grid";
+import { SummaryBlock } from "@/components/compact/summary-block";
 import { FaqSection } from "@/components/sections/faq-section";
-import { FinalCtaSection } from "@/components/sections/final-cta-section";
-import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { TrackPageView } from "@/components/analytics/track-page-view";
 import { PageHero } from "@/components/sections/page-hero";
 import { categoryPhotos } from "@/data/photos";
@@ -54,6 +51,12 @@ const CATEGORY_META_DESCRIPTIONS: Record<string, string> = {
 // icon never involves calling getIcon() inside the page component itself.
 const categoryIcons: Record<string, IconComponent> = Object.fromEntries(
   serviceCategories.map((category) => [category.slug, getIcon(category.icon)])
+);
+
+const subServiceIcons: Record<string, IconComponent> = Object.fromEntries(
+  serviceCategories.flatMap((category) =>
+    category.subServices.map((subService) => [subService.slug, getIcon(subService.icon)])
+  )
 );
 
 // Every valid path is pre-rendered, so anything else is a true 404 rather than
@@ -170,43 +173,52 @@ export default async function ServiceCategoryPage({
         }
       />
 
-      <CategoryOverview
-        category={category}
-        icon={Icon}
-        className="bg-bg-surface"
+      <FeatureGrid
+        eyebrow={`${category.subServices.length} services`}
+        title={
+          <>
+            {category.title}, <span className="serif-accent text-gradient">done right.</span>
+          </>
+        }
+        intro={category.tagline}
+        items={category.subServices.map((subService) => {
+          const SubIcon = subServiceIcons[subService.slug];
+          return {
+            title: subService.title,
+            description: subService.shortDescription,
+            href: `/services/${category.slug}/${subService.slug}`,
+            icon: SubIcon ? <SubIcon aria-hidden="true" /> : undefined,
+          };
+        })}
       />
 
-      <CategoryOfferings category={category} className="bg-bg-base" />
-
-      <CategoryBenefits category={category} className="bg-bg-surface" />
-
-      <ProcessTimeline
-        eyebrow={category.title}
-        title="Our process"
-        steps={category.processSteps}
-        className="bg-bg-base"
+      <SummaryBlock
+        title={`Why ${category.title} with ${siteConfig.name}`}
+        paragraphs={category.overview}
+        stats={category.benefits.slice(0, 3).map((benefit) => ({
+          value: benefit.title,
+          label: benefit.description,
+        }))}
       />
 
-      <CategoryTools title={category.title} tools={category.toolsUsed} />
+      <section className="px-5 sm:px-6 lg:px-8">
+        <div className="reveal mx-auto max-w-7xl">
+          <ChipRow label="Built with" items={category.toolsUsed} />
+        </div>
+      </section>
 
       <FaqSection
         faqs={category.faqs}
-        eyebrow="FAQs"
-        title={`${category.title} FAQs`}
+        eyebrow="FAQ"
+        title={`${category.title} questions`}
+        className="py-14 md:py-20 lg:py-20"
       />
 
-      <CategoryRelatedServices
-        currentSlug={category.slug}
-        className="bg-bg-surface"
-      />
-
-      <FinalCtaSection
-        heading={`Ready to start your ${category.title} project?`}
-        body="Book a free consultation and we'll map out exactly how we can help — no pressure, just a clear plan."
-        primaryLabel="Get a Free Consultation"
-        primaryHref="/contact"
-        secondaryLabel="Call Us Today"
-        secondaryHref={`tel:${siteConfig.phone}`}
+      <CtaBand
+        heading={`Ready to start with ${category.title}?`}
+        related={serviceCategories
+          .filter((other) => other.slug !== category.slug)
+          .map((other) => ({ label: other.title, href: `/services/${other.slug}` }))}
       />
     </>
   );

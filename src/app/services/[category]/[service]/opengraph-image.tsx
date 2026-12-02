@@ -2,7 +2,7 @@ import { getServiceDetail } from "@/data/service-details";
 import { getSubService, serviceCategories } from "@/data/services";
 import { ogImageSize, renderOgImage } from "@/lib/og-image";
 
-export const alt = "Nexvora Digital";
+export const alt = "MaxNet Labs";
 export const size = ogImageSize;
 export const contentType = "image/png";
 
@@ -25,7 +25,7 @@ export default async function Image({
   const detail = subService ? getServiceDetail(serviceSlug) : undefined;
 
   return renderOgImage({
-    eyebrow: "Nexvora Digital",
+    eyebrow: "MaxNet Labs",
     title: detail?.heroHeadline ?? subService?.title ?? "Our Services",
     subtitle: detail?.heroSubheadline ?? subService?.shortDescription,
   });

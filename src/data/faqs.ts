@@ -3,7 +3,7 @@ import type { Faq } from "@/types/faqs";
 /** Home page FAQs: short, direct answers (also used for FAQ structured data). */
 export const faqs: Faq[] = [
   {
-    question: "What does Nexvora Digital do?",
+    question: "What does MaxNet Labs do?",
     answer:
       "We design, build and market websites, Shopify and WordPress stores, apps and AI tools, with SEO and ads to help them grow.",
   },

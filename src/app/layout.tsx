@@ -5,11 +5,13 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { AiChat } from "@/components/chat/ai-chat";
+import { SpotlightTracker } from "@/components/ui/spotlight-tracker";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/data/site";
-import { bodyFont, displayFont } from "@/lib/fonts";
+import { bodyFont, displayFont, monoFont, serifFont } from "@/lib/fonts";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 import "./globals.css";
@@ -26,7 +28,7 @@ if (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#6d28d9",
+  themeColor: "#05070d",
 };
 
 export const metadata: Metadata = {
@@ -85,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bodyFont.variable} ${displayFont.variable}`}
+      className={`${bodyFont.variable} ${displayFont.variable} ${serifFont.variable} ${monoFont.variable}`}
       suppressHydrationWarning
     >
       {/* Browser extensions (e.g. Grammarly) inject attributes into <body>
@@ -96,7 +98,7 @@ export default function RootLayout({
       >
         <a
           href="#main-content"
-          className="focus-visible:ring-ring/50 sr-only rounded-lg bg-[var(--accent-button-start)] px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus-visible:ring-[3px] focus-visible:outline-none"
+          className="focus-visible:ring-ring/50 sr-only rounded-lg bg-white px-4 py-3 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus-visible:ring-[3px] focus-visible:outline-none"
         >
           Skip to main content
         </a>
@@ -107,6 +109,8 @@ export default function RootLayout({
         </main>
         <Footer />
         <WhatsAppButton />
+        <AiChat />
+        <SpotlightTracker />
         <Toaster />
         <Analytics />
         <SpeedInsights />

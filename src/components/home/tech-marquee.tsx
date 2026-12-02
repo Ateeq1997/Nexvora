@@ -1,22 +1,21 @@
-const PLATFORMS = [
-  "Shopify",
+const ITEMS = [
+  "AI Websites",
+  "Shopify Stores",
+  "AI Chatbots",
   "WordPress",
-  "WooCommerce",
-  "Next.js",
-  "React",
-  "Flutter",
-  "OpenAI",
-  "Google Ads",
-  "Meta Ads",
-  "Figma",
+  "Web & Mobile Apps",
+  "Automation",
+  "SEO & AI Search",
+  "Paid Ads",
+  "Brand Design",
 ];
 
-/** Endless, CSS-only scrolling strip of the platforms we build on. */
+/** Endless, CSS-only scrolling strip of what we build. */
 function TechMarquee() {
   return (
     <section
-      aria-label="Platforms we build on"
-      className="marquee border-border relative overflow-hidden border-y py-6 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
+      aria-label="What we build"
+      className="marquee relative overflow-hidden border-y border-white/[0.07] bg-white/[0.015] py-5 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]"
     >
       <div className="marquee-track flex w-max">
         {[0, 1].map((copy) => (
@@ -25,13 +24,13 @@ function TechMarquee() {
             aria-hidden={copy === 1 ? "true" : undefined}
             className="flex shrink-0 items-center"
           >
-            {PLATFORMS.map((platform) => (
+            {ITEMS.map((item) => (
               <li
-                key={platform}
-                className="font-heading text-text-muted flex items-center gap-12 pr-12 text-lg font-semibold tracking-tight whitespace-nowrap"
+                key={item}
+                className="text-text-secondary flex items-center gap-10 pr-10 font-mono text-sm font-medium tracking-[0.18em] whitespace-nowrap uppercase"
               >
-                {platform}
-                <span aria-hidden="true" className="text-accent/40 text-sm">
+                {item}
+                <span aria-hidden="true" className="text-accent">
                   ✦
                 </span>
               </li>

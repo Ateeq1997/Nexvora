@@ -13,7 +13,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #6d28d9 0%, #c026d3 100%)",
+          background: "linear-gradient(135deg, #5ee2ff 0%, #4f7dff 50%, #9b6bff 100%)",
         }}
       >
         <div
@@ -21,10 +21,10 @@ export default function AppleIcon() {
             display: "flex",
             fontSize: 96,
             fontWeight: 700,
-            color: "#ffffff",
+            color: "#05070d",
           }}
         >
-          N
+          M
         </div>
       </div>
     ),

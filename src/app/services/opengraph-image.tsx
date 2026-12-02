@@ -1,6 +1,6 @@
 import { ogImageSize, renderOgImage } from "@/lib/og-image";
 
-export const alt = "Our Services | Nexvora Digital";
+export const alt = "Our Services | MaxNet Labs";
 export const size = ogImageSize;
 export const contentType = "image/png";
 

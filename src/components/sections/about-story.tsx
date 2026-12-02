@@ -5,7 +5,7 @@ import { teamPhoto } from "@/data/service-images";
 import { cn } from "@/lib/utils";
 
 const STORY_PARAGRAPHS = [
-  "We started Nexvora Digital after seeing the same pattern again and again. A business would pay one company for a website, another for a store, a freelancer for ads and an SEO agency for rankings, and none of them talked to each other. The website looked fine but didn't convert. The ads sent traffic to the wrong pages. Nobody owned the result.",
+  "We started MaxNet Labs after seeing the same pattern again and again. A business would pay one company for a website, another for a store, a freelancer for ads and an SEO agency for rankings, and none of them talked to each other. The website looked fine but didn't convert. The ads sent traffic to the wrong pages. Nobody owned the result.",
   "So we built a team that does all of it properly and works from a single plan. Developers, ecommerce specialists, designers, SEO strategists and marketers share the same goals. When we build your Shopify store, we're already thinking about how it will rank and how the launch campaign will drive sales.",
   "Today we partner with startups, ecommerce brands and established companies across many industries. The principle hasn't changed: understand the business first, recommend only what will move the numbers, and stay accountable for the results long after launch.",
 ];

@@ -4,7 +4,7 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
   seo: {
     slug: "seo",
     title: "SEO",
-    metaTitle: "SEO Services That Drive Revenue | Nexvora Digital",
+    metaTitle: "SEO Services That Drive Revenue | MaxNet Labs",
     metaDescription:
       "Results-focused SEO services: technical audits, keyword strategy, on-page optimization, content and link building that grow qualified traffic and sales.",
     heroHeadline: "SEO That Turns Searches Into Customers",
@@ -134,7 +134,7 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
   "gbp-optimization": {
     slug: "gbp-optimization",
     title: "GBP Optimization",
-    metaTitle: "Google Business Profile Optimization | Nexvora Digital",
+    metaTitle: "Google Business Profile Optimization | MaxNet Labs",
     metaDescription:
       "Google Business Profile optimization and management to rank in the local map pack: categories, posts, photos, reviews and citations that bring more calls.",
     heroHeadline: "Get Found on Google Maps by Local Customers",
@@ -264,7 +264,7 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
   "google-search-console": {
     slug: "google-search-console",
     title: "Google Search Console",
-    metaTitle: "Google Search Console Setup & Management | Nexvora Digital",
+    metaTitle: "Google Search Console Setup & Management | MaxNet Labs",
     metaDescription:
       "Google Search Console setup, monitoring and issue fixing: indexing errors, Core Web Vitals, manual actions and performance insights to grow your search traffic.",
     heroHeadline: "Turn Google's Feedback Into Better Rankings",
@@ -394,7 +394,7 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
   "website-indexing": {
     slug: "website-indexing",
     title: "Website Indexing",
-    metaTitle: "Website Indexing Services | Nexvora Digital",
+    metaTitle: "Website Indexing Services | MaxNet Labs",
     metaDescription:
       "Get your pages indexed by Google: crawl audits, XML sitemaps, robots.txt, canonical fixes and internal linking so every important page can appear in search.",
     heroHeadline: "If Google Can't Index It, Customers Can't Find It",
@@ -524,7 +524,7 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
   aeo: {
     slug: "aeo",
     title: "AEO",
-    metaTitle: "Answer Engine Optimization (AEO) Services | Nexvora Digital",
+    metaTitle: "Answer Engine Optimization (AEO) Services | MaxNet Labs",
     metaDescription:
       "Answer Engine Optimization to win featured snippets, People Also Ask and voice search results, with question-led content, FAQ schema and clear structure.",
     heroHeadline: "Become the Answer Search Engines Choose",
@@ -654,7 +654,7 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
   geo: {
     slug: "geo",
     title: "GEO",
-    metaTitle: "Generative Engine Optimization (GEO) | Nexvora Digital",
+    metaTitle: "Generative Engine Optimization (GEO) | MaxNet Labs",
     metaDescription:
       "Generative Engine Optimization so ChatGPT, Gemini, Perplexity and Google AI Overviews understand, trust and recommend your brand when customers ask for advice.",
     heroHeadline: "Get Recommended by AI Assistants",

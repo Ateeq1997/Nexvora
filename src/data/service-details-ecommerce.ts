@@ -9,7 +9,7 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
   "shopify-development": {
     slug: "shopify-development",
     title: "Shopify Development",
-    metaTitle: "Shopify Development Services | Nexvora Digital",
+    metaTitle: "Shopify Development Services | MaxNet Labs",
     metaDescription:
       "Custom Shopify and Shopify Plus development: theme builds, app integrations and checkout optimization for fast, high-converting stores that scale with sales.",
     heroHeadline: "Shopify Stores Built to Sell, Not Just to Launch",
@@ -151,7 +151,7 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
   "wordpress-development": {
     slug: "wordpress-development",
     title: "WordPress Development",
-    metaTitle: "WordPress Development Services | Nexvora Digital",
+    metaTitle: "WordPress Development Services | MaxNet Labs",
     metaDescription:
       "Custom WordPress website development: bespoke themes, Gutenberg blocks and plugins, built for speed, security and SEO, and easy for your team to manage.",
     heroHeadline: "WordPress Websites That Are Fast, Secure and Easy to Run",
@@ -293,7 +293,7 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
   "woocommerce-development": {
     slug: "woocommerce-development",
     title: "WooCommerce Development",
-    metaTitle: "WooCommerce Development Services | Nexvora Digital",
+    metaTitle: "WooCommerce Development Services | MaxNet Labs",
     metaDescription:
       "WooCommerce development for WordPress: custom stores, payment and shipping integrations, and performance tuning, for online shops you fully own and control.",
     heroHeadline: "WooCommerce Stores You Fully Own and Control",
@@ -435,7 +435,7 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
   "ecommerce-store-migration": {
     slug: "ecommerce-store-migration",
     title: "Store Migration",
-    metaTitle: "Ecommerce Store Migration Services | Nexvora Digital",
+    metaTitle: "Ecommerce Store Migration Services | MaxNet Labs",
     metaDescription:
       "Move to Shopify or WooCommerce without losing data, rankings or sales. We migrate products, customers, orders and URLs with a full 301 redirect plan.",
     heroHeadline: "Switch Platforms Without Losing Sales or Rankings",
@@ -576,7 +576,7 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
   "ecommerce-maintenance-support": {
     slug: "ecommerce-maintenance-support",
     title: "Store Maintenance & Support",
-    metaTitle: "Shopify & WooCommerce Maintenance | Nexvora Digital",
+    metaTitle: "Shopify & WooCommerce Maintenance | MaxNet Labs",
     metaDescription:
       "Monthly Shopify and WooCommerce maintenance: updates, security, backups, speed monitoring and on-demand development, to keep your online store running smoothly.",
     heroHeadline: "Keep Your Store Fast, Secure and Always Selling",

@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 
 const description =
-  "Read the Terms of Service governing your use of the Nexvora Digital website and any client engagement for our web, AI, SEO, marketing or design services.";
+  "Read the Terms of Service governing your use of the MaxNet Labs website and any client engagement for our web, AI, SEO, marketing or design services.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",

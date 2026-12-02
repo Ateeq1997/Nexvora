@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.nexvoradigital.com",
+        hostname: "**.maxnetlabs.io",
       },
       {
         protocol: "https",

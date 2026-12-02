@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ChipRow } from "@/components/compact/chip-row";
+import { CtaBand } from "@/components/compact/cta-band";
+import { FeatureGrid } from "@/components/compact/feature-grid";
+import { StepStrip } from "@/components/compact/step-strip";
+import { SummaryBlock } from "@/components/compact/summary-block";
 import { FaqSection } from "@/components/sections/faq-section";
-import { FinalCtaSection } from "@/components/sections/final-cta-section";
-import { ProcessTimeline } from "@/components/sections/process-timeline";
-import { CategoryTools } from "@/components/sections/category-tools";
-import { ServiceDetailDeliverables } from "@/components/sections/service-detail-deliverables";
-import { ServiceDetailIdealFor } from "@/components/sections/service-detail-ideal-for";
-import { ServiceDetailIncluded } from "@/components/sections/service-detail-included";
-import { ServiceDetailIntro } from "@/components/sections/service-detail-intro";
-import { ServiceDetailRelated } from "@/components/sections/service-detail-related";
-import { ServiceDetailWhyItMatters } from "@/components/sections/service-detail-why-it-matters";
 import { TrackPageView } from "@/components/analytics/track-page-view";
 import { PageHero } from "@/components/sections/page-hero";
 import { servicePhotos } from "@/data/photos";
@@ -170,45 +166,56 @@ export default async function ServiceDetailPage({
         }
       />
 
-      <ServiceDetailIntro
-        detail={detail}
-        categoryTitle={category.title}
-        categorySlug={category.slug}
-        className="bg-bg-surface"
+      <SummaryBlock
+        title={`${detail.title} at a glance`}
+        paragraphs={detail.intro}
+        stats={detail.whyItMatters.slice(0, 3).map((item) => ({
+          value: item.statOrPoint,
+          label: item.description,
+        }))}
+        facts={[
+          { label: "Turnaround", value: detail.turnaround },
+          { label: "Engagement", value: detail.engagementModel },
+          { label: "Part of", value: category.title, href: `/services/${category.slug}` },
+          { label: "Pricing", value: "Fixed quote" },
+        ]}
+        bestFor={detail.idealFor}
       />
 
-      <ServiceDetailIncluded detail={detail} className="bg-bg-base" />
+      <FeatureGrid
+        eyebrow="What's included"
+        title={
+          <>
+            Everything in <span className="serif-accent text-gradient">{detail.title}</span>
+          </>
+        }
+        items={detail.whatsIncluded}
+        footer={
+          <>
+            <ChipRow label="You get" items={detail.deliverables} />
+            <ChipRow label="Built with" items={detail.tools} />
+          </>
+        }
+      />
 
-      <ServiceDetailWhyItMatters detail={detail} className="bg-bg-surface" />
-
-      <ProcessTimeline
-        eyebrow={detail.title}
-        title="Our process"
+      <StepStrip
+        title={`How we deliver ${detail.title}`}
         steps={detail.process}
-        className="bg-bg-base"
       />
-
-      <ServiceDetailDeliverables deliverables={detail.deliverables} />
-
-      <ServiceDetailIdealFor idealFor={detail.idealFor} />
-
-      <CategoryTools title={detail.title} tools={detail.tools} />
 
       <FaqSection
         faqs={detail.faqs}
-        eyebrow="FAQs"
-        title={`${detail.title} FAQs`}
+        eyebrow="FAQ"
+        title={`${detail.title} questions`}
+        className="py-14 md:py-20 lg:py-20"
       />
 
-      <ServiceDetailRelated relatedSlugs={detail.relatedServices} />
-
-      <FinalCtaSection
-        heading={`Ready to start your ${detail.title} project?`}
-        body="Book a free consultation and we'll map out exactly how we can help — no pressure, just a clear plan."
-        primaryLabel="Get a Free Consultation"
-        primaryHref="/contact"
-        secondaryLabel="Call Us Today"
-        secondaryHref={`tel:${siteConfig.phone}`}
+      <CtaBand
+        heading={`Ready for ${detail.title}?`}
+        related={relatedServices.map((service) => ({
+          label: service.name,
+          href: service.url.replace(siteConfig.url, ""),
+        }))}
       />
     </>
   );

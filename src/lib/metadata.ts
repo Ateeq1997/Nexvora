@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 
 type PageMetadataInput = {
-  /** Page title. The layout's "%s | Nexvora Digital" template is applied unless `absoluteTitle` is set. */
+  /** Page title. The layout's "%s | MaxNet Labs" template is applied unless `absoluteTitle` is set. */
   title: string;
   absoluteTitle?: boolean;
   description: string;

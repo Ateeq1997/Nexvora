@@ -18,11 +18,11 @@ const ctaButtonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[linear-gradient(135deg,var(--accent-button-start)_0%,var(--accent-button-end)_100%)] text-white shadow-[0_8px_20px_-8px_rgb(109_40_217/0.55)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgb(109_40_217/0.6)] hover:brightness-110",
+          "bg-white text-ink shadow-[0_0_0_0_rgb(94_226_255/0)] hover:-translate-y-0.5 hover:shadow-[0_10px_40px_-6px_rgb(94_226_255/0.55)]",
         secondary:
-          "border border-border bg-bg-elevated text-text-primary shadow-[var(--shadow-soft)] hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent",
+          "border border-white/15 bg-white/[0.03] text-text-primary backdrop-blur hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.06]",
         light:
-          "bg-white text-[#120d2b] shadow-[0_8px_24px_-10px_rgb(0_0_0/0.4)] hover:-translate-y-0.5 hover:bg-white/90",
+          "bg-ink text-white ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-ink/85",
         outlineLight:
           "border border-white/40 bg-white/5 text-white hover:-translate-y-0.5 hover:border-white hover:bg-white/10",
       },

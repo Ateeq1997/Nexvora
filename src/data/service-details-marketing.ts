@@ -4,7 +4,7 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
   "digital-marketing": {
     slug: "digital-marketing",
     title: "Digital Marketing Strategy",
-    metaTitle: "Digital Marketing Strategy Services | Nexvora Digital",
+    metaTitle: "Digital Marketing Strategy Services | MaxNet Labs",
     metaDescription:
       "Full-funnel digital marketing strategy that connects SEO, paid ads, social, email and analytics into one plan focused on leads, sales and lifetime value.",
     heroHeadline: "One Marketing Plan, Every Channel Working Together",
@@ -134,7 +134,7 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
   "social-media-marketing": {
     slug: "social-media-marketing",
     title: "Social Media Marketing",
-    metaTitle: "Social Media Marketing Services | Nexvora Digital",
+    metaTitle: "Social Media Marketing Services | MaxNet Labs",
     metaDescription:
       "Social media marketing on Instagram, Facebook, TikTok and LinkedIn: strategy, scroll-stopping content, paid social and influencer campaigns that drive sales.",
     heroHeadline: "Social Media That Builds Demand, Not Just Likes",
@@ -264,7 +264,7 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
   "social-media-management": {
     slug: "social-media-management",
     title: "Social Media Management",
-    metaTitle: "Social Media Management Services | Nexvora Digital",
+    metaTitle: "Social Media Management Services | MaxNet Labs",
     metaDescription:
       "Done-for-you social media management: content calendars, design, scheduling, community management and monthly reporting, so your brand stays active every week.",
     heroHeadline: "Your Social Channels, Professionally Run",
@@ -394,7 +394,7 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
   "digital-advertising": {
     slug: "digital-advertising",
     title: "Digital Advertising",
-    metaTitle: "PPC & Paid Advertising Management | Nexvora Digital",
+    metaTitle: "PPC & Paid Advertising Management | MaxNet Labs",
     metaDescription:
       "Google Ads, Meta Ads and LinkedIn Ads management focused on ROAS and cost per lead: campaign setup, creative, conversion tracking and constant optimization.",
     heroHeadline: "Paid Ads Managed for Profit, Not Just Clicks",

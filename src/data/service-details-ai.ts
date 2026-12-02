@@ -4,7 +4,7 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
   "ai-development": {
     slug: "ai-development",
     title: "AI Development",
-    metaTitle: "AI Development Services | Nexvora Digital",
+    metaTitle: "AI Development Services | MaxNet Labs",
     metaDescription:
       "AI development services: chatbots, LLM features, smart search and document processing, integrated into your products and grounded in your own business data.",
     heroHeadline: "Add Practical AI to Your Products and Processes",
@@ -134,7 +134,7 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
   "ai-agents": {
     slug: "ai-agents",
     title: "AI Agents",
-    metaTitle: "AI Agent Development Services | Nexvora Digital",
+    metaTitle: "AI Agent Development Services | MaxNet Labs",
     metaDescription:
       "Custom AI agents that qualify leads, resolve support tickets and run multi-step workflows across your tools, with guardrails and human approval built in.",
     heroHeadline: "AI Agents That Get Work Done Across Your Tools",
@@ -264,7 +264,7 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
   "business-automation": {
     slug: "business-automation",
     title: "Business Automation",
-    metaTitle: "Business Process Automation Services | Nexvora Digital",
+    metaTitle: "Business Process Automation Services | MaxNet Labs",
     metaDescription:
       "Workflow automation that connects your apps and removes manual data entry: lead routing, invoicing, onboarding and reporting with n8n, Make, Zapier and code.",
     heroHeadline: "Stop Copying Data Between Apps",
@@ -394,7 +394,7 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
   "custom-ai-solutions": {
     slug: "custom-ai-solutions",
     title: "Custom AI Solutions",
-    metaTitle: "Custom AI Solutions for Business | Nexvora Digital",
+    metaTitle: "Custom AI Solutions for Business | MaxNet Labs",
     metaDescription:
       "Bespoke AI solutions built around one high-value problem: forecasting, recommendations, classification and internal AI tools, designed for measurable ROI.",
     heroHeadline: "AI Built for Your Specific Business Problem",

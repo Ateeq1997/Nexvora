@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 
 type BentoItem = {
@@ -18,6 +19,8 @@ type BentoItem = {
   line: string;
   icon: LucideIcon;
   wide?: boolean;
+  /** Featured card with a glowing gradient wash. */
+  dark?: boolean;
   visual?: "neural" | "swatches";
 };
 
@@ -28,6 +31,7 @@ const ITEMS: BentoItem[] = [
     line: "Chatbots, agents and automations that save hours every week.",
     icon: Sparkles,
     wide: true,
+    dark: true,
     visual: "neural",
   },
   {
@@ -107,12 +111,12 @@ function NeuralVisual() {
       ))}
       <defs>
         <linearGradient id="neural-stroke" x1="0" x2="1">
-          <stop offset="0" stopColor="#a78bfa" />
-          <stop offset="1" stopColor="#e879f9" />
+          <stop offset="0" stopColor="#5ee2ff" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#9b6bff" />
         </linearGradient>
         <linearGradient id="neural-fill" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#6d28d9" />
-          <stop offset="1" stopColor="#c026d3" />
+          <stop offset="0" stopColor="#5ee2ff" />
+          <stop offset="1" stopColor="#9b6bff" />
         </linearGradient>
       </defs>
     </svg>
@@ -120,7 +124,7 @@ function NeuralVisual() {
 }
 
 function SwatchVisual() {
-  const colors = ["#6d28d9", "#a78bfa", "#c026d3", "#f0abfc", "#120d2b"];
+  const colors = ["#05070d", "#5ee2ff", "#4f7dff", "#9b6bff", "#f4f6fb"];
   return (
     <div
       aria-hidden="true"
@@ -130,7 +134,7 @@ function SwatchVisual() {
         <span
           key={color}
           style={{ backgroundColor: color, transitionDelay: `${i * 40}ms` }}
-          className="size-10 rounded-xl shadow-[var(--shadow-soft)] ring-1 ring-black/5 transition-transform duration-300 group-hover:-translate-y-2"
+          className="size-10 rounded-xl shadow-[var(--shadow-soft)] ring-1 ring-white/10 transition-transform duration-300 group-hover:-translate-y-2"
         />
       ))}
     </div>
@@ -142,13 +146,21 @@ function ServicesBento() {
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <h2 className="text-balance">Everything you need to grow online</h2>
-          <p className="mt-4 text-lg">Pick one service or combine them.</p>
+        <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>Complete service stack</Eyebrow>
+            <h2 className="mt-5">
+              One partner.
+              <span className="text-outline block">Every digital need.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-lg">
+            Start with one service or connect them all into one system.
+          </p>
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ITEMS.map((item) => {
+          {ITEMS.map((item, index) => {
             const Icon = item.icon;
             return (
               <li
@@ -157,23 +169,43 @@ function ServicesBento() {
               >
                 <Link
                   href={`/services/${item.slug}`}
-                  className="group border-border hover:border-accent/30 relative flex h-full flex-col sm:min-h-56 overflow-hidden rounded-3xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+                  className={cn(
+                    "group glass spotlight relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:shadow-[var(--shadow-lift)] sm:min-h-60",
+                    item.dark &&
+                      "bg-[linear-gradient(140deg,rgb(79_125_255/0.22),rgb(155_107_255/0.12)_55%,rgb(255_255_255/0.02))]"
+                  )}
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-[radial-gradient(circle,rgb(167_139_250/0.35),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    className="pointer-events-none absolute -top-24 -right-24 size-56 rounded-full bg-[radial-gradient(circle,rgb(94_226_255/0.22),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,var(--accent-button-start),var(--accent-button-end))] text-white shadow-[0_8px_20px_-8px_rgb(109_40_217/0.55)]">
+                  <span
+                    className={cn(
+                      "flex size-11 items-center justify-center rounded-2xl",
+                      item.dark
+                        ? "text-ink bg-[image:var(--grad-brand)]"
+                        : "bg-tile text-tile-fg ring-1 ring-white/10"
+                    )}
+                  >
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-auto pt-5 text-xl sm:pt-10">{item.title}</h3>
                   <p className={cn("mt-2 text-sm", item.wide && "lg:max-w-[55%]")}>
                     {item.line}
                   </p>
-                  <ArrowUpRight
+                  <span
                     aria-hidden="true"
-                    className="text-text-muted group-hover:text-accent absolute top-6 right-6 size-5 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                    className="label-mono text-text-muted absolute top-6 right-6 !text-[0.65rem]"
+                  >
+                    0{index + 1}
+                  </span>
+                  <span className="text-text-primary mt-5 inline-flex items-center gap-1 text-sm font-semibold">
+                    Explore
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="group-hover:text-accent size-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </span>
                   {item.visual === "neural" ? <NeuralVisual /> : null}
                   {item.visual === "swatches" ? <SwatchVisual /> : null}
                 </Link>

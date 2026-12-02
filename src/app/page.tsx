@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { AiShowcase } from "@/components/home/ai-showcase";
 import { HomeCta } from "@/components/home/home-cta";
 import { HomeHero } from "@/components/home/home-hero";
 import { HowItWorks } from "@/components/home/how-it-works";
@@ -19,7 +20,7 @@ import {
 } from "@/lib/schema";
 
 const description =
-  "Nexvora Digital builds websites, Shopify and WordPress stores, apps and AI tools, then grows them with SEO and digital marketing. One senior team.";
+  "MaxNet Labs builds websites, Shopify and WordPress stores, apps and AI tools, then grows them with SEO and digital marketing. One senior team.";
 
 const title = "Web, Ecommerce & AI Agency";
 
@@ -60,6 +61,7 @@ export default function HomePage() {
 
       <HomeHero />
       <TechMarquee />
+      <AiShowcase />
       <ServicesBento />
       <HowItWorks />
       <FaqSection eyebrow="FAQ" title="Quick answers" className="bg-bg-base" />
