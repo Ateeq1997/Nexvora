@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -23,39 +22,27 @@ type FeatureGridProps = {
   className?: string;
 };
 
-/** Numbered glass cards with a cursor spotlight. Linked cards get an arrow. */
+/** Hairline boxes with outlined serif numerals. Linked boxes get an arrow. */
 function FeatureGrid({ eyebrow, title, intro, items, footer, className }: FeatureGridProps) {
   return (
     <CompactSection eyebrow={eyebrow} title={title} intro={intro} className={className}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
           const body = (
             <>
-              <div className="flex items-center justify-between">
-                {item.icon ? (
-                  <span className="bg-tile text-tile-fg flex size-10 items-center justify-center rounded-xl ring-1 ring-white/10 [&_svg]:size-5">
-                    {item.icon}
-                  </span>
-                ) : (
-                  <span className="label-mono text-accent">{String(index + 1).padStart(2, "0")}</span>
-                )}
+              <div className="flex items-start justify-between">
+                <span className="num-outline">{String(index + 1).padStart(2, "0")}</span>
                 {item.href ? (
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="text-text-muted group-hover:text-accent size-4 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                ) : item.icon ? (
-                  <span className="label-mono text-text-muted !text-[0.6rem]">
-                    {String(index + 1).padStart(2, "0")}
+                  <span aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-1">
+                    →
                   </span>
                 ) : null}
               </div>
-              <h3 className="mt-6 text-lg leading-snug">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed">{item.description}</p>
+              <h3 className="mt-7">{item.title}</h3>
+              <p className="mt-2.5 text-[0.95rem] leading-relaxed">{item.description}</p>
             </>
           );
-          const card =
-            "group glass spotlight flex h-full flex-col rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/20";
+          const card = "group line-box flex h-full flex-col p-6";
           return (
             <li key={item.title} className="reveal">
               {item.href ? (

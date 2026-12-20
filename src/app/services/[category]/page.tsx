@@ -9,7 +9,7 @@ import { SummaryBlock } from "@/components/compact/summary-block";
 import { FaqSection } from "@/components/sections/faq-section";
 import { TrackPageView } from "@/components/analytics/track-page-view";
 import { PageHero } from "@/components/sections/page-hero";
-import { categoryPhotos } from "@/data/photos";
+import { categoryShapes } from "@/components/field/category-shapes";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CTAButton } from "@/components/ui/cta-button";
 import { getServiceCategory, serviceCategories } from "@/data/services";
@@ -152,7 +152,7 @@ export default async function ServiceCategoryPage({
         eyebrowIcon={<Icon className="text-accent size-5" aria-hidden="true" />}
         title={category.heroHeadline}
         subtitle={category.heroSubheadline}
-        photo={categoryPhotos[category.slug]}
+        shape={categoryShapes[category.slug]}
         actions={
           <>
             <CTAButton
@@ -177,7 +177,7 @@ export default async function ServiceCategoryPage({
         eyebrow={`${category.subServices.length} services`}
         title={
           <>
-            {category.title}, <span className="serif-accent text-gradient">done right.</span>
+            {category.title}, <span className="xp-accent">Done Right.</span>
           </>
         }
         intro={category.tagline}
@@ -201,8 +201,8 @@ export default async function ServiceCategoryPage({
         }))}
       />
 
-      <section className="px-5 sm:px-6 lg:px-8">
-        <div className="reveal mx-auto max-w-7xl">
+      <section className="page-col">
+        <div className="reveal pb-14">
           <ChipRow label="Built with" items={category.toolsUsed} />
         </div>
       </section>

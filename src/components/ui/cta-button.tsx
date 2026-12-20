@@ -13,14 +13,14 @@ import { cn } from "@/lib/utils";
 // box-shadow-based ring, so `outline` is the only mechanism guaranteed not
 // to collide with it.
 const ctaButtonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-white text-ink shadow-[0_0_0_0_rgb(94_226_255/0)] hover:-translate-y-0.5 hover:shadow-[0_10px_40px_-6px_rgb(94_226_255/0.55)]",
+          "bg-[#5ee2ff] text-ink shadow-[0_14px_44px_-10px_rgb(94_226_255/0.65)] hover:-translate-y-0.5 hover:bg-[#8debff] hover:shadow-[0_18px_56px_-10px_rgb(94_226_255/0.85)]",
         secondary:
-          "border border-white/15 bg-white/[0.03] text-text-primary backdrop-blur hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.06]",
+          "border border-white/20 bg-transparent text-text-primary hover:border-[#5ee2ff]/60 hover:bg-[#5ee2ff]/[0.06]",
         light:
           "bg-ink text-white ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-ink/85",
         outlineLight:

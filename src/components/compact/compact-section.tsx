@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 
 type CompactSectionProps = {
@@ -14,37 +13,24 @@ type CompactSectionProps = {
 };
 
 /**
- * Tighter section shell for inner pages: less padding, smaller H2, one
- * optional intro line. Content fades up on scroll (CSS only).
+ * Editorial section for inner pages: hairline rule on top, mono kicker,
+ * serif headline, then content. Fades up on scroll (CSS only).
  */
-function CompactSection({
-  id,
-  eyebrow,
-  title,
-  intro,
-  align = "left",
-  className,
-  children,
-}: CompactSectionProps) {
+function CompactSection({ id, eyebrow, title, intro, align = "left", className, children }: CompactSectionProps) {
   const centered = align === "center";
   return (
-    <section id={id} className={cn("relative py-14 md:py-20", className)}>
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        {eyebrow || title ? (
-          <div
-            className={cn(
-              "reveal mb-10 flex max-w-2xl flex-col gap-4 md:mb-12",
-              centered && "mx-auto items-center text-center"
-            )}
-          >
-            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-            {title ? (
-              <h2 className="text-[clamp(1.75rem,1rem+2.2vw,2.75rem)]">{title}</h2>
-            ) : null}
-            {intro ? <p className="text-base md:text-lg">{intro}</p> : null}
-          </div>
-        ) : null}
-        {children}
+    <section id={id} className={cn("relative scroll-mt-24", className)}>
+      <div className="page-col">
+        <div className="border-t border-white/[0.09] py-14 md:py-20">
+          {eyebrow || title ? (
+            <div className={cn("reveal mb-10 flex max-w-2xl flex-col gap-4", centered && "mx-auto items-center text-center")}>
+              {eyebrow ? <p className="label-mono text-text-secondary">{eyebrow}</p> : null}
+              {title ? <h2 className="display-2 !text-[clamp(2rem,1.2rem+2.4vw,3.4rem)]">{title}</h2> : null}
+              {intro ? <p className="text-base md:text-lg">{intro}</p> : null}
+            </div>
+          ) : null}
+          {children}
+        </div>
       </div>
     </section>
   );

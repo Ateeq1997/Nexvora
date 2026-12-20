@@ -10,7 +10,7 @@ import { SummaryBlock } from "@/components/compact/summary-block";
 import { FaqSection } from "@/components/sections/faq-section";
 import { TrackPageView } from "@/components/analytics/track-page-view";
 import { PageHero } from "@/components/sections/page-hero";
-import { servicePhotos } from "@/data/photos";
+import { categoryShapes } from "@/components/field/category-shapes";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CTAButton } from "@/components/ui/cta-button";
 import { getServiceDetail } from "@/data/service-details";
@@ -145,7 +145,7 @@ export default async function ServiceDetailPage({
         eyebrow={detail.title}
         title={detail.heroHeadline}
         subtitle={detail.heroSubheadline}
-        photo={servicePhotos[detail.slug]}
+        shape={categoryShapes[category.slug]}
         actions={
           <>
             <CTAButton

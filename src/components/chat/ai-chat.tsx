@@ -176,15 +176,15 @@ function AiChat() {
         aria-controls="ai-chat-panel"
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
         className={cn(
-          "text-ink fixed right-4 bottom-20 z-50 flex h-12 items-center gap-2 rounded-full bg-[image:var(--grad-brand)] px-4 text-sm font-semibold shadow-[0_10px_40px_-8px_rgb(79_125_255/0.8)] transition-all hover:-translate-y-0.5 sm:right-6 sm:bottom-24 sm:h-14 sm:px-5 print:hidden",
+          "chat-launcher fixed right-4 bottom-20 z-50 flex h-11 items-center gap-2.5 border border-white/15 bg-[#070a12]/80 px-4 font-mono text-[0.68rem] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-md transition-colors hover:border-[#5ee2ff]/60 sm:right-8 sm:bottom-24 print:hidden",
           open && "max-sm:hidden"
         )}
       >
         <span aria-hidden="true" className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/80" />
-          <span className="relative inline-flex size-2 rounded-full bg-white" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#5ee2ff]/80" />
+          <span className="relative inline-flex size-2 rounded-full bg-[#5ee2ff]" />
         </span>
-        {open ? <X className="size-4" aria-hidden="true" /> : <Sparkles className="size-4" aria-hidden="true" />}
+        {open ? <X className="size-3.5" aria-hidden="true" /> : <Sparkles className="size-3.5 text-[#5ee2ff]" aria-hidden="true" />}
         <span>{open ? "Close" : "Ask AI"}</span>
       </button>
 
@@ -197,11 +197,11 @@ function AiChat() {
         onKeyDown={(event) => {
           if (event.key === "Escape") setOpen(false);
         }}
-        className="fixed inset-x-2 top-2 bottom-2 z-[55] flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#080b14]/95 shadow-[0_40px_120px_-30px_rgb(79_125_255/0.6)] backdrop-blur-2xl sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-40 sm:h-[min(600px,calc(100svh-12rem))] sm:w-[400px] print:hidden"
+        className="fixed inset-x-2 top-2 bottom-2 z-[72] flex flex-col overflow-hidden border border-white/10 bg-[#080b14]/95 shadow-[0_40px_120px_-30px_rgb(79_125_255/0.6)] backdrop-blur-2xl sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-40 sm:h-[min(600px,calc(100svh-12rem))] sm:w-[400px] print:hidden"
       >
         <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3.5">
           <div className="flex items-center gap-3">
-            <span className="text-ink flex size-9 items-center justify-center rounded-xl bg-[image:var(--grad-brand)] text-xs font-bold">
+            <span className="text-ink flex size-9 items-center justify-center bg-[image:var(--grad-brand)] text-xs font-bold">
               AI
             </span>
             <div className="flex flex-col">

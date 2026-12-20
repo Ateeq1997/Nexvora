@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { CategoryDirectory } from "@/components/compact/category-directory";
 import { CtaBand } from "@/components/compact/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
-import { pagePhotos } from "@/data/photos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { serviceCategories } from "@/data/services";
 import { siteConfig } from "@/data/site";
@@ -62,7 +61,7 @@ export default function ServicesPage() {
         eyebrow="Our Services"
         title="Services to build, sell and grow online"
         subtitle="Explore six specialist service areas, from websites, stores and apps to AI, SEO and marketing. Choose one or combine several in a single plan with one point of contact."
-        photo={pagePhotos.services}
+        shape="network"
       />
 
       <CategoryDirectory />

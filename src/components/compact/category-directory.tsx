@@ -18,7 +18,7 @@ function CategoryDirectory() {
       eyebrow={`${serviceCategories.length} service areas`}
       title={
         <>
-          Pick what you need. <span className="serif-accent text-gradient">We handle the rest.</span>
+          Pick What You Need. <span className="xp-accent">We Handle The Rest.</span>
         </>
       }
     >
@@ -29,18 +29,14 @@ function CategoryDirectory() {
             <li
               key={category.slug}
               id={category.slug}
-              className="reveal glass spotlight flex flex-col rounded-3xl p-6 scroll-mt-28"
+              className="reveal line-box flex flex-col p-6 scroll-mt-28"
             >
               <div className="flex items-center justify-between">
-                <span className="bg-tile text-tile-fg flex size-11 items-center justify-center rounded-2xl ring-1 ring-white/10">
-                  {Icon ? <Icon className="size-5" aria-hidden="true" /> : null}
-                </span>
-                <span className="label-mono text-text-muted !text-[0.6rem]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span className="num-outline">{String(index + 1).padStart(2, "0")}</span>
+                {Icon ? <Icon className="text-accent size-5" aria-hidden="true" /> : null}
               </div>
 
-              <h3 className="mt-6 text-xl">
+              <h3 className="mt-7">
                 <Link
                   href={`/services/${category.slug}`}
                   className="group hover:text-accent inline-flex items-center gap-1.5 transition-colors"
@@ -59,7 +55,7 @@ function CategoryDirectory() {
                   <li key={subService.slug}>
                     <Link
                       href={`/services/${category.slug}/${subService.slug}`}
-                      className="text-text-secondary inline-flex rounded-full border border-white/[0.09] bg-white/[0.03] px-3 py-1.5 text-xs font-medium transition-colors hover:border-[#5ee2ff]/50 hover:text-[#5ee2ff]"
+                      className="text-text-secondary inline-flex border border-white/[0.1] px-2.5 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase transition-colors hover:border-[#5ee2ff]/50 hover:text-[#5ee2ff]"
                     >
                       {subService.title}
                     </Link>

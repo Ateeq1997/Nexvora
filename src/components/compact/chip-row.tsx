@@ -23,7 +23,7 @@ function ChipRow({
         {items.map((item) => {
           const chip = typeof item === "string" ? { label: item } : item;
           const base =
-            "inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-white/[0.03] px-3 py-1.5 text-xs font-medium";
+            "inline-flex items-center gap-1 border border-white/[0.1] px-2.5 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase";
           return (
             <li key={chip.label}>
               {chip.href ? (

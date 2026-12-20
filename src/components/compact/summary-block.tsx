@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { CompactSection } from "./compact-section";
 import { ChipRow } from "./chip-row";
+import { CompactSection } from "./compact-section";
 
 type Stat = { value: string; label: string };
 type Fact = { label: string; value: string; href?: string };
@@ -15,43 +15,49 @@ type SummaryBlockProps = {
 };
 
 /**
- * One compact "at a glance" section: the page's core copy (kept in full for
- * search engines), key stats as glowing cards and quick facts.
+ * "At a glance" section: the page's core copy (kept in full for search
+ * engines), key points as numbered lines and a quick-facts list.
  */
 function SummaryBlock({ title, paragraphs, stats = [], facts = [], bestFor = [] }: SummaryBlockProps) {
+  const words = title.split(" ");
+  const cut = Math.max(1, Math.ceil(words.length / 2));
   return (
     <CompactSection>
-      <div className="grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <div className="reveal flex flex-col gap-4">
-          <h2 className="text-[clamp(1.75rem,1rem+2.2vw,2.75rem)]">{title}</h2>
+      <div className="grid items-start gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div className="reveal flex flex-col gap-5">
+          <h2 className="display-2 !text-[clamp(2rem,1.2rem+2.4vw,3.4rem)]">
+            {words.slice(0, cut).join(" ")}{" "}
+            <span className="xp-accent">{words.slice(cut).join(" ")}</span>
+          </h2>
           {paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-base">
+            <p key={paragraph} className="text-[1.05rem]">
               {paragraph}
             </p>
           ))}
           {bestFor.length ? <ChipRow label="Best for" items={bestFor} className="mt-3" /> : null}
         </div>
 
-        <div className="reveal flex flex-col gap-3">
+        <div className="reveal flex flex-col gap-8">
           {stats.length ? (
-            <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              {stats.map((stat) => (
-                <li key={stat.value} className="glass spotlight flex flex-col gap-1.5 rounded-2xl p-5">
-                  <span className="font-heading text-gradient text-2xl font-bold tracking-tight">
-                    {stat.value}
+            <ol className="flex flex-col">
+              {stats.map((stat, index) => (
+                <li key={stat.value} className="flex gap-5 border-b border-white/[0.09] py-5 first:pt-0">
+                  <span className="label-mono text-accent pt-1.5 !text-[0.62rem]">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="flex flex-col gap-1">
+                    <span className="font-heading text-[1.6rem] leading-tight text-[#eef1f8]">{stat.value}</span>
+                    <span className="text-text-secondary text-sm leading-snug">{stat.label}</span>
                   </span>
-                  <span className="text-text-secondary text-sm leading-snug">{stat.label}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           ) : null}
 
           {facts.length ? (
-            <dl className="glass grid grid-cols-2 gap-4 rounded-2xl p-5">
+            <dl className="line-box grid grid-cols-2 gap-5 p-5">
               {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col gap-1">
-                  <dt className="label-mono text-text-muted !text-[0.6rem]">{fact.label}</dt>
-                  <dd className="text-text-primary text-sm font-semibold">
+                <div key={fact.label} className="flex flex-col gap-1.5">
+                  <dt className="label-mono text-text-muted !text-[0.58rem]">{fact.label}</dt>
+                  <dd className="text-text-primary text-sm font-medium">
                     {fact.href ? (
                       <Link href={fact.href} className="hover:text-accent transition-colors">
                         {fact.value}

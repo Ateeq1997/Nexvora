@@ -3,11 +3,14 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+import { ApplyPanel } from "@/components/apply/apply-panel";
+import { AiChat } from "@/components/chat/ai-chat";
+import { CustomCursor } from "@/components/field/custom-cursor";
+import { ParticleField } from "@/components/field/particle-field";
+import { SmokeBackground } from "@/components/field/smoke-background";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { AiChat } from "@/components/chat/ai-chat";
-import { SpotlightTracker } from "@/components/ui/spotlight-tracker";
-import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { HideOnHome } from "@/components/layout/hide-on-home";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/data/site";
@@ -98,19 +101,23 @@ export default function RootLayout({
       >
         <a
           href="#main-content"
-          className="focus-visible:ring-ring/50 sr-only rounded-lg bg-white px-4 py-3 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus-visible:ring-[3px] focus-visible:outline-none"
+          className="focus-visible:ring-ring/50 sr-only bg-white px-4 py-3 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus-visible:ring-[3px] focus-visible:outline-none"
         >
           Skip to main content
         </a>
         <JsonLd nodes={[organizationSchema(), websiteSchema()]} />
+        <SmokeBackground />
+        <ParticleField />
         <Header />
         <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <Footer />
-        <WhatsAppButton />
+        <HideOnHome>
+          <Footer />
+        </HideOnHome>
+        <ApplyPanel />
         <AiChat />
-        <SpotlightTracker />
+        <CustomCursor />
         <Toaster />
         <Analytics />
         <SpeedInsights />

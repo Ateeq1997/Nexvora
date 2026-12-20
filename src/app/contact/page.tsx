@@ -4,7 +4,6 @@ import { ContactFormLoader } from "@/components/sections/contact-form-loader";
 import { ContactInfo } from "@/components/sections/contact-info";
 import { FaqSection } from "@/components/sections/faq-section";
 import { PageHero } from "@/components/sections/page-hero";
-import { pagePhotos } from "@/data/photos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Section } from "@/components/ui/section";
 import { siteConfig } from "@/data/site";
@@ -78,7 +77,7 @@ export default function ContactPage() {
         eyebrow="Contact Us"
         title="Tell us about your project"
         subtitle="Share a few details about what you want to achieve. A specialist will reply within one business day to arrange a free discovery call."
-        photo={pagePhotos.contact}
+        shape="chat"
       />
 
       <Section className="bg-bg-surface">

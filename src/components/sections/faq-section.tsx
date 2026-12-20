@@ -1,13 +1,11 @@
+import { CompactSection } from "@/components/compact/compact-section";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { faqs as siteFaqs } from "@/data/faqs";
-import { cn } from "@/lib/utils";
 import type { Faq } from "@/types/faqs";
 
 type FaqSectionProps = {
@@ -17,34 +15,36 @@ type FaqSectionProps = {
   className?: string;
 };
 
-function FaqSection({
-  faqs = siteFaqs,
-  eyebrow = "FAQ",
-  title = "Frequently Asked Questions",
-  className,
-}: FaqSectionProps) {
+/** Editorial FAQ: hairline accordion in the page column. */
+function FaqSection({ faqs = siteFaqs, eyebrow = "FAQ", title = "Frequently Asked Questions", className }: FaqSectionProps) {
+  const words = title.split(" ");
+  const cut = Math.max(1, words.length - 1);
   return (
-    <Section className={cn("bg-bg-base", className)}>
-      <div className="reveal flex flex-col items-center">
-        <SectionHeading eyebrow={eyebrow} title={title} align="center" />
-
-        <Accordion type="single" collapsible className="mt-8 w-full max-w-3xl md:mt-12">
-          {faqs.map((faq, i) => (
-            <AccordionItem key={faq.question} value={`faq-${i}`}>
-              <AccordionTrigger className="text-text-primary text-left text-base font-medium hover:no-underline">
-                {faq.question}
-              </AccordionTrigger>
-              {/* forceMount keeps every answer in the server-rendered HTML,
-                  so search engines and AI crawlers can read it and it
-                  matches the page's FAQPage structured data. */}
-              <AccordionContent forceMount className="text-text-secondary">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    </Section>
+    <CompactSection
+      eyebrow={eyebrow}
+      className={className}
+      title={
+        <>
+          {words.slice(0, cut).join(" ")} <span className="xp-accent">{words.slice(cut).join(" ")}</span>
+        </>
+      }
+    >
+      <Accordion type="single" collapsible className="reveal w-full max-w-3xl border-t border-white/[0.09]">
+        {faqs.map((faq, i) => (
+          <AccordionItem key={faq.question} value={`faq-${i}`} className="border-white/[0.09]">
+            <AccordionTrigger className="py-5 text-left font-sans text-base font-medium text-[#eef1f8] hover:no-underline">
+              {faq.question}
+            </AccordionTrigger>
+            {/* forceMount keeps every answer in the server-rendered HTML,
+                so search engines and AI crawlers can read it and it
+                matches the page's FAQPage structured data. */}
+            <AccordionContent forceMount className="text-text-secondary pb-5 text-[0.95rem] leading-relaxed">
+              {faq.answer}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </CompactSection>
   );
 }
 
