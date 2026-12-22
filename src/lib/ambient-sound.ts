@@ -38,62 +38,57 @@ function build() {
   const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   if (!Ctx) return;
   audio = new Ctx();
+
+  // Limiter on the output so the pad and chimes together can never clip.
+  const limiter = audio.createDynamicsCompressor();
+  limiter.threshold.value = -12;
+  limiter.knee.value = 6;
+  limiter.ratio.value = 12;
+  limiter.attack.value = 0.003;
+  limiter.release.value = 0.25;
+  limiter.connect(audio.destination);
+
   master = audio.createGain();
   master.gain.value = 0;
-  master.connect(audio.destination);
+  master.connect(limiter);
 
-  // Warm low-pass filter with a slow LFO sweep.
+  // Gentle low-pass keeps the pad soft. It is fixed: sweeping it caused
+  // zipper noise on some devices.
   const filter = audio.createBiquadFilter();
   filter.type = "lowpass";
-  filter.frequency.value = 520;
-  filter.Q.value = 0.7;
+  filter.frequency.value = 1400;
+  filter.Q.value = 0.5;
   filter.connect(master);
-  const lfo = audio.createOscillator();
-  const lfoGain = audio.createGain();
-  lfo.frequency.value = 0.05;
-  lfoGain.gain.value = 260;
-  lfo.connect(lfoGain).connect(filter.frequency);
-  lfo.start();
 
-  // Pad: an open fifth chord, slightly detuned for movement.
-  const notes = [55, 82.41, 110, 164.81, 220];
+  // Pad: pure sine tones only (no triangle buzz, no noise hiss), pitched
+  // above 100 Hz so laptop and phone speakers reproduce them cleanly.
+  // Each voice swells slowly on its own LFO for movement instead of detune
+  // beating, which sounded like a wobble.
+  const notes = [110, 164.81, 220, 277.18, 329.63];
   notes.forEach((freq, i) => {
-    for (const detune of [-6, 7]) {
-      const osc = audio!.createOscillator();
-      osc.type = i < 2 ? "sine" : "triangle";
-      osc.frequency.value = freq;
-      osc.detune.value = detune;
-      const gain = audio!.createGain();
-      gain.gain.value = 0.05 / (i + 1);
-      osc.connect(gain).connect(filter);
-      osc.start();
-    }
+    const osc = audio!.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    const gain = audio!.createGain();
+    const level = 0.045 / (1 + i * 0.5);
+    gain.gain.value = level * 0.6;
+    const lfo = audio!.createOscillator();
+    lfo.frequency.value = 0.04 + i * 0.013;
+    const depth = audio!.createGain();
+    depth.gain.value = level * 0.4;
+    lfo.connect(depth).connect(gain.gain);
+    osc.connect(gain).connect(filter);
+    osc.start();
+    lfo.start();
   });
-
-  // Airy noise bed.
-  const length = audio.sampleRate * 2;
-  const buffer = audio.createBuffer(1, length, audio.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
-  const noise = audio.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-  const band = audio.createBiquadFilter();
-  band.type = "bandpass";
-  band.frequency.value = 900;
-  band.Q.value = 0.4;
-  const noiseGain = audio.createGain();
-  noiseGain.gain.value = 0.012;
-  noise.connect(band).connect(noiseGain).connect(master);
-  noise.start();
 }
 
 function fadeTo(value: number) {
   if (!audio || !master) return;
   const now = audio.currentTime;
   master.gain.cancelScheduledValues(now);
-  master.gain.setValueAtTime(master.gain.value, now);
-  master.gain.linearRampToValueAtTime(value, now + 1.2);
+  // Exponential approach from the current value: no clicks or jumps.
+  master.gain.setTargetAtTime(value, now, 0.4);
 }
 
 /** Call from a user gesture (click / key). Starts audio if sound is on. */
@@ -132,10 +127,16 @@ export function chime() {
   osc.type = "sine";
   osc.frequency.value = freq;
   const gain = audio.createGain();
-  gain.gain.setValueAtTime(0, now);
-  gain.gain.linearRampToValueAtTime(0.05, now + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+  // Softer attack (60ms) and a smooth exponential tail avoid the click
+  // a sharp onset makes on small speakers.
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.035, now + 0.06);
+  gain.gain.setTargetAtTime(0.0001, now + 0.08, 0.5);
   osc.connect(gain).connect(master);
   osc.start(now);
-  osc.stop(now + 2.3);
+  osc.stop(now + 3.2);
+  osc.onended = () => {
+    osc.disconnect();
+    gain.disconnect();
+  };
 }

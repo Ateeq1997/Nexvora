@@ -7,13 +7,11 @@ export const siteConfig: SiteConfig = {
   description:
     "MaxNet Labs is a technology and digital growth agency building web and mobile products, Shopify and WordPress ecommerce stores, AI solutions, and full-funnel marketing for ambitious brands.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://maxnetlabs.io",
-  // TODO: replace with real inbox
-  email: "hello@maxnetlabs.io",
-  // TODO: replace with real phone number
-  phone: "+15551234567",
-  phoneDisplay: "+1 (555) 123-4567",
-  // TODO: replace with real WhatsApp number (digits only, international format)
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "15551234567",
+  email: "info@maxnetlabs.io",
+  phone: "+923110404882",
+  phoneDisplay: "+92 311 0404882",
+  // Digits only, international format (no + or leading 0).
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923110404882",
   // TODO: replace with real business address
   address: "123 Market Street, Suite 400, San Francisco, CA 94103",
   // TODO: keep in sync with `address` above
@@ -36,7 +34,7 @@ export const siteConfig: SiteConfig = {
   locale: "en_US",
   // Bump this whenever page content changes meaningfully; it feeds the
   // sitemap's lastmod and each page's schema.org dateModified.
-  lastUpdated: "2026-12-02",
+  lastUpdated: "2026-12-22",
   social: [
     // TODO: replace with real social profile URLs
     {
